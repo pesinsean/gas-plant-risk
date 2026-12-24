@@ -1,12 +1,16 @@
 # How risky is a gas plant?
 
+[![Test](https://github.com/pesinsean/gas-plant-risk/actions/workflows/test.yml/badge.svg)](https://github.com/pesinsean/gas-plant-risk/actions/workflows/test.yml)
+
 A gas plant's profit depends on two prices: what it pays for gas and what it gets for power. This compares what really happened from 2015 to 2025 with what a risk model shows if it treats those two prices as unrelated.
 
 **Answer:** leaving out the link makes the plant look 2.5 times as risky. In real life an average plant lost money on fuel and upkeep in 1 of 11 years. With the years mixed up, it loses money in 36 of 121.
 
 **One caution:** 2022 drives a lot of this. Without it, the swing is 1.6 times as big.
 
-**[Open the interactive page](https://claude.ai/artifact/H5Li7XD9Sxu8sSN2R5Yqqs)**
+**[Open the interactive page](https://pesinsean.github.io/gas-plant-risk/)**
+
+[![The gas plant risk page: a grid pairing each year's gas cost with each year's power price, 2015 to 2025, with the 11 real pairs outlined](docs/screenshot.png)](https://pesinsean.github.io/gas-plant-risk/)
 
 ## What's here
 
@@ -27,6 +31,8 @@ What the plant keeps per MWh is the power price, minus fuel use times gas cost, 
 node tests/margin.test.js
 ```
 
+The tests need Node.js (CI uses version 22) and no packages.
+
 ## Assumptions and limits
 
 - Yearly averages. A real plant shuts off when prices are low, so it keeps more than this shows.
@@ -36,9 +42,13 @@ node tests/margin.test.js
 
 ## Sources
 
-- Power prices: Monitoring Analytics, 2025 State of the Market Report for PJM, Table 3-38 (real-time, load-weighted)
+- Power prices: Monitoring Analytics, LLC, 2025 Annual State of the Market Report for PJM, Table 3-38 (real-time, load-weighted)
 - Gas costs: EIA Electric Power Annual, Table 7.1, https://www.eia.gov/electricity/annual/html/epa_07_01.html
 - Fuel use: EIA Electric Power Annual, Table 8.2, https://www.eia.gov/electricity/annual/html/epa_08_02.html
 - New plant and its upkeep: EIA, Annual Energy Outlook 2025 assumptions, Table 3
 
 The idea comes from a Duke course Sean Pesin took in fall 2025 on energy systems modeling (ENV 716), which covered risk simulation. Sean and Claude built this together from public data afterward. The course assignment isn't included.
+
+## License
+
+The code, tests and web page are under the MIT license. See [LICENSE](LICENSE). The gas costs and plant figures are public domain EIA data. The power prices are facts published by Monitoring Analytics, and the MIT license doesn't cover its report.
