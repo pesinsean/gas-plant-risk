@@ -33,6 +33,8 @@ node tests/margin.test.js
 
 The tests need Node.js (CI uses version 22) and no packages.
 
+CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then `npm run lint`.
+
 ## Assumptions and limits
 
 - Yearly averages. A real plant shuts off when prices are low, so it keeps more than this shows.
