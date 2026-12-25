@@ -12,6 +12,10 @@ A gas plant's profit depends on two prices: what it pays for gas and what it get
 
 [![The gas plant risk page: a grid pairing each year's gas cost with each year's power price, 2015 to 2025, with the 11 real pairs outlined](docs/screenshot.png)](https://pesinsean.github.io/gas-plant-risk/)
 
+## Background
+
+The idea comes from a Duke course on energy systems modeling (ENV 716) that I took in fall 2025, which covered risk simulation. This is a solo project, done after the class and published in December 2026. There's no original paper to link, and the course assignment isn't included.
+
 ## What's here
 
 | File | What it does |
@@ -35,6 +39,15 @@ The tests need Node.js (CI uses version 22) and no packages.
 
 CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then `npm run lint`.
 
+## Check against published numbers
+
+PJM's market monitor estimates what a new combined cycle gas plant earns each year, using hourly prices and a plant that can shut off. I compared its figures with this simple yearly model for 2015 to 2024:
+
+- They move together (correlation 0.89). Both put 2022 as the best year by a wide margin.
+- They disagree on the worst year. The monitor has 2020, at $46,747 per MW. This model has 2021, with a small loss, when the monitor's plant earned $82,983.
+
+So the model gets the pattern right but makes bad years look worse than they were for a plant that can shut off. Read the loss count as a comparison between two methods, not a forecast.
+
 ## Assumptions and limits
 
 - Yearly averages. A real plant shuts off when prices are low, so it keeps more than this shows.
@@ -48,8 +61,9 @@ CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then
 - Gas costs: EIA Electric Power Annual, Table 7.1, https://www.eia.gov/electricity/annual/html/epa_07_01.html
 - Fuel use: EIA Electric Power Annual, Table 8.2, https://www.eia.gov/electricity/annual/html/epa_08_02.html
 - New plant and its upkeep: EIA, Annual Energy Outlook 2025 assumptions, Table 3
+- Check on yearly earnings: Monitoring Analytics, LLC, 2024 State of the Market Report for PJM, Table 7-11, https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2024/2024-som-pjm-sec7.pdf
 
-The idea comes from a Duke course Sean Pesin took in fall 2025 on energy systems modeling (ENV 716), which covered risk simulation. Sean and Claude built this together from public data afterward. The course assignment isn't included.
+Built with Claude.
 
 ## License
 
