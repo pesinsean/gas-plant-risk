@@ -24,4 +24,10 @@ test('drawing 200,000 random pairs gives the same answer as the 121 pairs', () =
   let s = 0, q = 0, l = 0; for (const v of a) { s += v; q += v * v; if (v < 0) l++; }
   close(Math.sqrt(q / 2e5 - (s / 2e5) ** 2), mixed.sd, 0.15, 'spread'); close(l / 2e5, 36 / 121, 0.005, 'share of losses');
 });
+test("moves with the market monitor's yearly estimate for a new gas plant, 2015 to 2024 (correlation 0.89)", () => {
+  const theirs = [97923, 78751, 60345, 90339, 60375, 46747, 82983, 165402, 90055, 98094], ours = M.real().slice(0, 10); // $ per MW-year, Table 7-11
+  const a = M.stats(theirs), b = M.stats(ours);
+  close(theirs.reduce((s, x, i) => s + (x - a.mean) * (ours[i] - b.mean), 0) / 10 / a.sd / b.sd, 0.89, 0.005, 'correlation');
+  assert.equal(theirs.indexOf(a.high), ours.indexOf(b.high)); assert.equal(M.DATA[theirs.indexOf(a.low)][0], 2020); assert.equal(M.DATA[ours.indexOf(b.low)][0], 2021);
+});
 console.log(n + ' tests passed');
